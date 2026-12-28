@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="Tableau de bord GPS mobile avec vitesse, cap et carte.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <title>Coyote Web — GPS</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">C</span><div><strong>COYOTE WEB</strong><small>TABLEAU DE BORD GPS</small></div></div>
+      <span class="status" id="gpsStatus"><i></i> GPS arrêté</span>
+    </header>
+
+    <section class="speed-panel" aria-label="Vitesse actuelle">
+      <div class="speed-label">VITESSE ACTUELLE</div>
+      <div class="speed-readout"><span id="speed">—</span><span class="unit">km/h</span></div>
+      <div class="speed-sub" id="accuracy">En attente de la position GPS</div>
+      <div class="limit-row">
+        <label for="speedLimit">Limite choisie</label>
+        <div class="limit-input"><input id="speedLimit" type="number" min="10" max="200" step="5" value="50" inputmode="numeric"><span>km/h</span></div>
+      </div>
+      <div class="limit-track"><div id="limitProgress"></div></div>
+      <div class="limit-caption"><span>0</span><span id="limitCaption">Alerte locale au-dessus de 50 km/h</span><span>200</span></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span class="stat-icon">↗</span><div><small>VITESSE MAX.</small><strong id="maxSpeed">— <em>km/h</em></strong></div></article>
+      <article class="stat"><span class="stat-icon">◎</span><div><small>CAP</small><strong id="heading">— <em>°</em></strong><span id="direction" class="muted">Indisponible</span></div></article>
+      <article class="stat"><span class="stat-icon">⌖</span><div><small>PRÉCISION GPS</small><strong id="accuracyValue">— <em>m</em></strong><span class="muted" id="altitude">Altitude —</span></div></article>
+    </section>
+
+    <section class="map-section">
+      <div class="section-heading"><div><span class="eyebrow">NAVIGATION</span><h2>Ma position</h2></div><button class="icon-button" id="recenter" aria-label="Recentrer la carte">◎</button></div>
+      <div id="map" role="application" aria-label="Carte OpenStreetMap"></div>
+      <div class="coordinates" id="coordinates">Coordonnées : —</div>
+    </section>
+
+    <div class="notice" id="notice">Autorise la localisation pour afficher ta position et ta vitesse GPS.</div>
+    <div class="actions">
+      <button class="primary" id="startGps">Démarrer le GPS</button>
+      <button class="secondary" id="stopGps" disabled>Arrêter</button>
+    </div>
+    <footer>Prototype Web indépendant · Les alertes affichées sont locales et ne proviennent pas des services Coyote.<br>Carte © OpenStreetMap contributors</footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
