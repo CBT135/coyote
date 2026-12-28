@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Coyote Web — Tableau de bord GPS",
+  "short_name": "Coyote Web",
+  "description": "Tableau de bord GPS mobile avec vitesse, cap et carte.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1017",
+  "theme_color": "#10151d",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
