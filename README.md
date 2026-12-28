@@ -1,27 +1,27 @@
-# Coyote Web — prototype GPS
+# Coyote Web
 
-Prototype de tableau de bord Web mobile : vitesse GPS, position sur carte, cap, précision et alerte sonore locale sur une limite choisie.
+Application Web progressive mobile de navigation et d'aide à la conduite, indépendante des services propriétaires Coyote.
 
-## Fonctionnalités
-- Géolocalisation via `navigator.geolocation.watchPosition`.
-- Vitesse calculée à partir des données GPS du téléphone.
-- Carte OpenStreetMap avec position et cercle de précision (Leaflet).
-- Cap lorsque le navigateur fournit les données de boussole.
-- Limite de vitesse réglable et signal sonore local en cas de dépassement.
-- Manifest PWA et service worker pour mettre en cache la coque de l'application.
+## Dépôt
+- PWA : GitHub Pages
+- Backend prévu : Supabase (PostgreSQL/PostGIS, Auth, Realtime, Edge Functions)
+- Cartographie : OpenStreetMap / Leaflet
 
-## Limites importantes
-Ce dépôt est une réécriture Web indépendante, pas une conversion exécutable de l'APK Android. L'APK original s'appuie sur des composants natifs et des services propriétaires (authentification, données cartographiques, bases distantes, alerting et contenu géographique). Ces services ne sont pas transposés par ce prototype.
+## État
+La version publiée actuellement reste le tableau de bord GPS V1 (vitesse GPS, cap, position et seuil sonore manuel).
 
-Les limites de vitesse ne sont **pas détectées automatiquement** : l'utilisateur choisit une valeur. Les alertes ne sont **pas des alertes communautaires ou officielles Coyote**. Aucun compte, abonnement ou serveur Coyote n'est utilisé.
+La fondation V2 est ajoutée dans ce dépôt :
+- `supabase/migrations/` : schéma PostGIS, signalements communautaires, votes, trajets, RLS et RPC de proximité.
+- `supabase/functions/road-speed-limit/` : prototype de recherche de limitation OSM autour d'une position GPS.
+- `docs/V2_ROADMAP.md` : périmètre et étapes.
+- `docs/SUPABASE_SETUP.md` : installation du backend.
 
-Sur iPhone, la géolocalisation nécessite HTTPS et une autorisation explicite. iOS/Chrome peut suspendre le suivi lorsque la page passe en arrière-plan ou que l'écran est verrouillé. La PWA ne garantit donc pas un guidage permanent écran éteint.
+## Mise en route du backend
+Voir [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md). Il faut créer ton propre projet Supabase et fournir son URL et sa clé publishable. Aucune clé secrète ne doit être placée dans le dépôt ou dans le navigateur.
 
-La carte utilise les tuiles OpenStreetMap et nécessite une connexion Internet. Respecter la politique d'utilisation des tuiles OpenStreetMap.
+## Limites actuelles
+La V2 n'est pas encore intégrée à l'interface et n'est pas un équivalent opérationnel de Coyote. La recherche de vitesse OSM est approximative et peut être indisponible ou incomplète. Les alertes communautaires, la synthèse vocale complète et l'enregistrement des trajets restent à intégrer.
 
-## Déploiement GitHub Pages
-Dans GitHub : Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/(root)`.
-Après activation de Pages, le site sera disponible à l'adresse `https://cbt135.github.io/coyote/`.
+En France, le projet est conçu pour diffuser des alertes de danger conformes à la réglementation, sans localisation précise des radars. Les panneaux et règles de circulation priment toujours sur toute estimation cartographique.
 
-## Installation sur iPhone
-Ouvrir l'URL publiée, autoriser la localisation, puis utiliser le menu de partage du navigateur → Ajouter à l'écran d'accueil. Les possibilités d'installation PWA sur iOS dépendent de la version du système.
+Sur iPhone, Chrome/PWA ne garantit pas le suivi GPS permanent en arrière-plan ou écran verrouillé.
