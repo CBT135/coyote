@@ -16,7 +16,7 @@ function parseMaxspeed(value: unknown): number | null {
   const n = Number(match[1]);
   const unit = (match[2] || "km/h").toLowerCase();
   const kmh = unit === "mph" ? Math.round(n * 1.60934) : n;
-  return kmh >= 10 && kmh <= 'alternate' ? null : (kmh >= 10 && kmh <= 200 ? kmh : null);
+  return kmh >= 10 && kmh <= 200 ? kmh : null;
 }
 
 serve(async (req) => {
